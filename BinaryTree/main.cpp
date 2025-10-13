@@ -177,19 +177,13 @@ private:
 			}
 			else
 			{
-				//Для того чтобы дерево балансировалось при удалении элементов,
-				//перед удалением его нужно взвесить:
 				if (count(Root->pLeft) > count(Root->pRight))
 				{
-					//и если левая ветка тяжелее чем правая, то берем из нее максимальное значение,
-					//потому что оно ближе всего к удаляемому значению:
 					Root->Data = maxValue(Root->pLeft);
 					erase(maxValue(Root->pLeft), Root->pLeft);
 				}
 				else
 				{
-					//в противном случае берем минимальное значение из правой ветки,
-					//потому что оно ближе всего к удавляемому значению:
 					Root->Data = minValue(Root->pRight);
 					erase(minValue(Root->pRight), Root->pRight);
 				}
@@ -296,7 +290,6 @@ public:
 
 template<typename T>void measure_performance(const char message[], T(Tree::* function)()const, const Tree& tree)
 {
-	//int (*function)() - указатель на функцию, которая ничего не принимает, и возвращает значение типа 'int'.
 	clock_t start = clock();
 	T result = (tree.*function)();
 	clock_t end = clock();
@@ -361,7 +354,7 @@ void main()
 	tree.erase(50);
 	tree.erase(75);*/
 	tree.print();
-	cout << "Грубина дерева: " << tree.depth() << endl;
+	cout << "Глубина дерева: " << tree.depth() << endl;
 #endif // ERASE_CHECK
 
 #ifdef DEPTH_CHECK
@@ -375,7 +368,7 @@ void main()
 		,8
 	};
 	tree.print();
-	cout << "Грубина дерева: " << tree.depth() << endl;
+	cout << "Глубина дерева: " << tree.depth() << endl;
 	//tree.depth_print(3);
 	tree.tree_print();
 
